@@ -493,6 +493,11 @@ h1 em {
   color: var(--l);
 }
 
+/* Seção de marca: os anéis giram e, no celular, alargavam a página (e deslocavam o botão X da ampliação) */
+#marca {
+  overflow: hidden;
+}
+
 /* solutions */
 .sg {
   display: grid;
@@ -1252,6 +1257,26 @@ h1 em {
   border: 0;
   color: #fff;
   cursor: pointer;
+}
+
+/* Botão X da ampliação: fixo na tela, acima do conteúdo e com área de toque grande */
+#lb .x {
+  position: fixed;
+  top: calc(env(safe-area-inset-top,0px) + 12px);
+  right: 12px;
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1.7rem;
+  line-height: 1;
+  border-radius: 50%;
+  background: rgba(5,3,9,.88);
+  border: 1px solid rgba(196,181,253,.55);
+  box-shadow: 0 6px 24px rgba(0,0,0,.6);
+  touch-action: manipulation;
 }
 
 @media (max-width: 900px) {
@@ -2141,18 +2166,21 @@ section {
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--ln);
-  transform: translateZ(20px);
 }
 
 .sci svg {
   width: 100%;
   height: 100%;
   display: block;
-  transition: transform .8s;
 }
 
-.sc:hover .sci svg {
-  transform: scale(1.08);
+/* Cards de soluções: entrada só com fade/subida, sem efeito de crescimento */
+.sg .sc.rv {
+  transform: translateY(28px);
+}
+
+.sg .sc.rv.in {
+  transform: none;
 }
 
 .sn {
